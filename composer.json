@@ -1,13 +1,15 @@
 {
     "name": "concept24/product-attribute",
-    "description": "A Laravel Nova field.",
+    "description": "CMS Product attribute field",
     "keywords": [
         "laravel",
         "nova"
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.3|^8.0"
+        "php": "^7.3|^8.0",
+        "laravel/framework": "^8.0",
+        "laravel/nova": "^3.0"
     },
     "autoload": {
         "psr-4": {
