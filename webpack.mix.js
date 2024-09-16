@@ -1,5 +1,9 @@
 let mix = require('laravel-mix')
 
+require('./nova.mix')
+
 mix.setPublicPath('dist')
     .js('resources/js/field.js', 'js')
-    .sass('resources/sass/field.scss', 'css')
+    .vue({ version: 3 })
+    .css('resources/css/field.css', 'css')
+    .nova('concept24/product-attribute')

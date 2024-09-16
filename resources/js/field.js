@@ -1,5 +1,9 @@
-Nova.booting((Vue, router, store) => {
-    Vue.component('index-product-attribute', require('./components/IndexField'))
-    Vue.component('detail-product-attribute', require('./components/DetailField'))
-    Vue.component('form-product-attribute', require('./components/FormField'))
+import IndexField from './components/IndexField'
+import DetailField from './components/DetailField'
+import FormField from './components/FormField'
+
+Nova.booting((app, store) => {
+    app.component('index-product-attribute', IndexField)
+    app.component('detail-product-attribute', DetailField)
+    app.component('form-product-attribute', FormField)
 })

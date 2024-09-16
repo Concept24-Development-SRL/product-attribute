@@ -1,6 +1,6 @@
 <template>
-    <default-field :field="field" :errors="errors">
-        <template slot="field">
+    <DefaultField :field="field" :errors="errors">
+        <template #field >
             <el-tag :key="tag" v-for="tag in dynamicTags" closable :disable-transitions="false" @close="handleClose(tag)">
                 {{ tag }}
             </el-tag>
@@ -9,21 +9,29 @@
                 @select="handleSelect" @keyup="handleTabExitConfirm">
             </el-autocomplete>
 
-            <el-button v-else class="button-new-tag" size="small" @click="showInput"><i class="fa fa-plus-circle"></i>
+            <el-button v-else type="text" class="button-new-tag" size="small" @click="showInput">
+                <span class="w-5 mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></svg>
+                </span>
                 {{ __('Adauga valoare') }}
             </el-button>
-            <el-button v-show="inputVisible" class="button-new-tag" size="xs" @click="handleInputConfirm"><i
-                    class="fa fa-check"></i>
+            <el-button v-show="inputVisible" class="button-new-tag" size="xs" @click="handleInputConfirm">
+                  <span class="w-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                  </span>
             </el-button>
 
             <div v-show="inputVisible" class="text-blue help-text mt-2"><i class="fas fa-info-circle"></i> {{ __('apasa') }}
-                <button class="btnbutton-new-tag" type="button" @click="handleInputConfirm"><i
-                        class="fa fa-check"></i></button>
+                <button class="btnbutton-new-tag" type="button" @click="handleInputConfirm">
+                  <span class="w-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                  </span>
+                </button>
                 {{ __('dupa ce ai introdus valoarea') }}
             </div>
 
         </template>
-    </default-field>
+    </DefaultField>
 </template>
 
 <script>
@@ -73,7 +81,7 @@ export default {
         handleClose(tag) {
             this.dynamicTags.splice(this.dynamicTags.indexOf(tag), 1);
             var arrayToString = JSON.stringify(Object.assign({}, this.dynamicTags));  // convert array to string
-            var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object                
+            var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object
             this.value = JSON.stringify(stringToJsonObject);
             // this.value = this.dynamicTags;
 
@@ -92,7 +100,7 @@ export default {
                 this.dynamicTags.push(inputValue);
 
                 var arrayToString = JSON.stringify(Object.assign({}, this.dynamicTags));  // convert array to string
-                var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object                
+                var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object
                 this.value = JSON.stringify(stringToJsonObject);
 
                 // this.value = this.dynamicTags;
@@ -116,7 +124,7 @@ export default {
             if (inputValue) {
                 this.dynamicTags.push(inputValue);
                 var arrayToString = JSON.stringify(Object.assign({}, this.dynamicTags));  // convert array to string
-                var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object                
+                var stringToJsonObject = JSON.parse(arrayToString);  // convert string to json object
                 this.value = JSON.stringify(stringToJsonObject);
                 // this.value = this.dynamicTags;
             }
@@ -137,19 +145,13 @@ export default {
 <style>
 .el-tag+.el-tag {
     margin-right: 10px !important;
-    margin-top: 5px;
+    margin-top: 0px !important;
 }
 
-.el-tag {
+.el-tag{
     margin-right: 10px !important;
-    margin-top: 2px;
-    background-color: #2779bd !important;
-    color: white;
 }
 
-.el-tag .el-icon-close {
-    color: #fff !important;
-}
 
 .button-new-tag {
     margin-left: 0px;
@@ -157,7 +159,10 @@ export default {
     line-height: 30px;
     padding-top: 0;
     padding-bottom: 0;
-    maergin-top: 5px;
+    margin-top: 5px;
+}
+.dark .button-new-tag svg{
+    fill:#fff;
 }
 
 .input-new-tag {
