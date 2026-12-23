@@ -65,7 +65,7 @@ class ProductAttribute extends Field
     /**
      * Hydrate the given attribute on the model based on the incoming request.
      */
-    protected function fillAttributeFromRequest(NovaRequest $request, string $requestAttribute, object $model, string $attribute): void
+    protected function fillAttributeFromRequest(NovaRequest $request, $requestAttribute, $model, $attribute): void
     {
         // get attribute id
         $attr         = collect(explode('_', $attribute));
